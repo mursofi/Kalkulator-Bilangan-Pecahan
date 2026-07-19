@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Pecahan</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 20px;
+        }
+
+        .calculator {
+            background: #16213e;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #eaeaea;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .calculation-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .fraction-input {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #0f3460;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .whole-number {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            border: 2px solid #4361ee;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .whole-number:focus {
+            border-color: #e94560;
+        }
+
+        .fraction {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .numerator, .denominator {
+            width: 60px;
+            height: 35px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid #4361ee;
+            border-radius: 8px;
+            background: #1a1a2e;
+            color: #ffffff;
+            outline: none;
+        }
+
+        .numerator:focus, .denominator:focus {
+            border-color: #e94560;
+        }
+
+        .fraction-line {
+            width: 60px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        .operator-select {
+            width: 60px;
+            height: 60px;
+            font-size: 28px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            background: #e94560;
+            color: #ffffff;
+            cursor: pointer;
+            outline: none;
+            text-align: center;
+        }
+
+        .operator-select:focus {
+            background: #c73e54;
+        }
+
+        .equals-sign {
+            font-size: 36px;
+            color: #4361ee;
+            font-weight: bold;
+        }
+
+        .btn-calculate {
+            width: 100%;
+            padding: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            background: #4361ee;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 20px;
+        }
+
+        .btn-calculate:hover {
+            background: #3451d1;
+            transform: translateY(-2px);
+        }
+
+        .btn-calculate:active {
+            transform: translateY(0);
+        }
+
+        .result-area {
+            background: #0f3460;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            min-height: 120px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .result-label {
+            color: #a0a0a0;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .result-fraction {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .result-whole {
+            font-size: 32px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .result-frac {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .result-num, .result-den {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffffff;
+        }
+
+        .result-line {
+            width: 50px;
+            height: 3px;
+            background: #ffffff;
+            border-radius: 2px;
+        }
+
+        .result-decimal {
+            color: #4361ee;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .error {
+            color: #e94560;
+            font-size: 16px;
+        }
+
+        .helper-text {
+            color: #a0a0a0;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 15px;
+            font-style: italic;
+        }
+
+        .btn-clear {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            font-weight: bold;
+            border: 2px solid #e94560;
+            border-radius: 12px;
+            background: transparent;
+            color: #e94560;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 10px;
+        }
+
+        .btn-clear:hover {
+            background: #e94560;
+            color: #ffffff;
+        }
+
+        @media (max-width: 600px) {
+            .calculation-area {
+                flex-direction: column;
+            }
+            .fraction-input {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <h1>🔢 Kalkulator Pecahan</h1>
+
+        <div class="calculation-area">
+            <!-- Operand 1 -->
+            <div class="fraction-input">
+                <input type="number" class="whole-number" id="whole1" placeholder="0" min="0">
+                <div class="fraction">
+                    <input type="number" class="numerator" id="num1" placeholder="0" min="0">
+                    <div class="fraction-line"></div>
+                    <input type="number" class="denominator" id="den1" placeholder="1" min="1">
+                </div>
+            </div>
+
+            <!-- Operator -->
+            <select class="operator-select" id="operator">
+                <option value="+">+</option>
+                <option value="-">−</option>
+                <option value="×">×</option>
+                <option value="÷">÷</option>
+            </select>
+
+            <!-- Operand 2 -->
+            <div class="fraction-input">
+                <input type="number" class="whole-number" id="whole2" placeholder="0" min="0">
+                <div class="fraction">
+                    <input type="number" class="numerator" id="num2" placeholder="0" min="0">
+                    <div class="fraction-line"></div>
+                    <input type="number" class="denominator" id="den2" placeholder="1" min="1">
+                </div>
+            </div>
+
+            <span class="equals-sign">=</span>
+        </div>
+
+        <button class="btn-calculate" onclick="calculate()">Hitung</button>
+
+        <div class="result-area" id="resultArea">
+            <div class="result-label">Hasil</div>
+            <div style="color: #a0a0a0;">Masukkan pecahan dan tekan Hitung</div>
+        </div>
+
+        <button class="btn-clear" onclick="clearAll()">️ Reset</button>
+
+        <p class="helper-text">
+            💡 Kosongkan bilangan bulat untuk pecahan biasa (contoh: 3/4)<br>
+            Isi bilangan bulat untuk pecahan campuran (contoh: 1 1/2)
+        </p>
+    </div>
+
+    <script>
+        // Fungsi untuk menghitung FPB (Faktor Persekutuan Terbesar)
+        function gcd(a, b) {
+            a = Math.abs(a);
+            b = Math.abs(b);
+            while (b) {
+                [a, b] = [b, a % b];
+            }
+            return a;
+        }
+
+        // Fungsi untuk menyederhanakan pecahan
+        function simplify(numerator, denominator) {
+            if (denominator === 0) return null;
+            if (numerator === 0) return { num: 0, den: 1 };
+            
+            const common = gcd(numerator, denominator);
+            let num = numerator / common;
+            let den = denominator / common;
+            
+            // Pastikan penyebut selalu positif
+            if (den < 0) {
+                num = -num;
+                den = -den;
+            }
+            
+            return { num, den };
+        }
+
+        // Fungsi untuk mengonversi pecahan campuran ke pecahan biasa
+        function toImproperFraction(whole, num, den) {
+            whole = parseInt(whole) || 0;
+            num = parseInt(num) || 0;
+            den = parseInt(den) || 1;
+            
+            if (den === 0) return null;
+            
+            const improperNum = (whole * den) + num;
+            return { num: improperNum, den: den };
+        }
+
+        // Fungsi untuk mengonversi pecahan biasa ke pecahan campuran
+        function toMixedFraction(num, den) {
+            if (den === 0) return null;
+            
+            const whole = Math.floor(Math.abs(num) / den);
+            const remainder = Math.abs(num) % den;
+            const sign = num < 0 ? -1 : 1;
+            
+            return {
+                whole: whole * sign,
+                num: remainder,
+                den: den
+            };
+        }
+
+        // Fungsi utama untuk menghitung
+        function calculate() {
+            const whole1 = document.getElementById('whole1').value;
+            const num1 = document.getElementById('num1').value;
+            const den1 = document.getElementById('den1').value;
+            
+            const whole2 = document.getElementById('whole2').value;
+            const num2 = document.getElementById('num2').value;
+            const den2 = document.getElementById('den2').value;
+            
+            const operator = document.getElementById('operator').value;
+
+            // Validasi input
+            if ((num1 === '' && whole1 === '') || (num2 === '' && whole2 === '')) {
+                showError('Masukkan minimal pembilang atau bilangan bulat!');
+                return;
+            }
+
+            // Konversi ke pecahan biasa
+            const frac1 = toImproperFraction(whole1, num1, den1);
+            const frac2 = toImproperFraction(whole2, num2, den2);
+
+            if (!frac1 || !frac2) {
+                showError('Penyebut tidak boleh nol!');
+                return;
+            }
+
+            // Lakukan operasi
+            let resultNum, resultDen;
+
+            switch (operator) {
+                case '+':
+                    // a/b + c/d = (a*d + b*c) / (b*d)
+                    resultNum = (frac1.num * frac2.den) + (frac1.den * frac2.num);
+                    resultDen = frac1.den * frac2.den;
+                    break;
+                case '-':
+                    // a/b - c/d = (a*d - b*c) / (b*d)
+                    resultNum = (frac1.num * frac2.den) - (frac1.den * frac2.num);
+                    resultDen = frac1.den * frac2.den;
+                    break;
+                case '×':
+                    // a/b × c/d = (a*c) / (b*d)
+                    resultNum = frac1.num * frac2.num;
+                    resultDen = frac1.den * frac2.den;
+                    break;
+                case '÷':
+                    // a/b ÷ c/d = (a*d) / (b*c)
+                    if (frac2.num === 0) {
+                        showError('Tidak bisa membagi dengan nol!');
+                        return;
+                    }
+                    resultNum = frac1.num * frac2.den;
+                    resultDen = frac1.den * frac2.num;
+                    break;
+            }
+
+            // Sederhanakan hasil
+            const simplified = simplify(resultNum, resultDen);
+            if (!simplified) {
+                showError('Terjadi kesalahan perhitungan!');
+                return;
+            }
+
+            // Konversi ke pecahan campuran
+            const mixed = toMixedFraction(simplified.num, simplified.den);
+            const decimal = (simplified.num / simplified.den).toFixed(6).replace(/\.?0+$/, '');
+
+            // Tampilkan hasil
+            displayResult(simplified, mixed, decimal);
+        }
+
+        // Fungsi untuk menampilkan hasil
+        function displayResult(simplified, mixed, decimal) {
+            const resultArea = document.getElementById('resultArea');
+            
+            let html = '<div class="result-label">Hasil</div>';
+            
+            // Tampilkan pecahan campuran jika ada bilangan bulat
+            if (mixed.whole !== 0 || (mixed.num === 0 && mixed.whole === 0)) {
+                html += '<div class="result-fraction">';
+                if (mixed.whole !== 0) {
+                    html += `<div class="result-whole">${mixed.whole}</div>`;
+                }
+                if (mixed.num !== 0) {
+                    html += `
+                        <div class="result-frac">
+                            <div class="result-num">${mixed.num}</div>
+                            <div class="result-line"></div>
+                            <div class="result-den">${mixed.den}</div>
+                        </div>
+                    `;
+                }
+                html += '</div>';
+            } else {
+                // Hanya pecahan biasa
+                html += `
+                    <div class="result-fraction">
+                        <div class="result-frac">
+                            <div class="result-num">${simplified.num}</div>
+                            <div class="result-line"></div>
+                            <div class="result-den">${simplified.den}</div>
+                        </div>
+                    </div>
+                `;
+            }
+            
+            // Tampilkan juga dalam bentuk pecahan biasa (jika berbeda)
+            if (mixed.whole !== 0 && mixed.num !== 0) {
+                html += `
+                    <div style="color: #a0a0a0; font-size: 14px; margin-bottom: 10px;">
+                        = ${simplified.num}/${simplified.den}
+                    </div>
+                `;
+            }
+            
+            // Tampilkan dalam bentuk desimal
+            html += `<div class="result-decimal">= ${decimal}</div>`;
+            
+            resultArea.innerHTML = html;
+        }
+
+        // Fungsi untuk menampilkan error
+        function showError(message) {
+            const resultArea = document.getElementById('resultArea');
+            resultArea.innerHTML = `
+                <div class="result-label">Error</div>
+                <div class="error">${message}</div>
+            `;
+        }
+
+        // Fungsi untuk reset
+        function clearAll() {
+            document.getElementById('whole1').value = '';
+            document.getElementById('num1').value = '';
+            document.getElementById('den1').value = '';
+            document.getElementById('whole2').value = '';
+            document.getElementById('num2').value = '';
+            document.getElementById('den2').value = '';
+            document.getElementById('operator').value = '+';
+            
+            const resultArea = document.getElementById('resultArea');
+            resultArea.innerHTML = `
+                <div class="result-label">Hasil</div>
+                <div style="color: #a0a0a0;">Masukkan pecahan dan tekan Hitung</div>
+            `;
+        }
+
+        // Support keyboard Enter
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                calculate();
+            }
+        });
+    </script>
+</body>
+</html>
